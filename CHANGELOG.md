@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1](https://github.com/RealGeeks/geekcli/compare/v0.14.0...v0.14.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* show click-through rate as a percentage in seo tables ([#124](https://github.com/RealGeeks/geekcli/issues/124)) ([42eb6fe](https://github.com/RealGeeks/geekcli/commit/42eb6fedee46ba3ce62973ea5da21bc599b4f5d4))
+
 ## [0.14.0](https://github.com/RealGeeks/geekcli/compare/v0.13.0...v0.14.0) (2026-12-06)
 
 
