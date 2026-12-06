@@ -316,6 +316,7 @@ geekcli featured    list | get | create | update | delete | add-tile | update-ti
                       revisions | revision | revert
 geekcli featured-areas get | set
 geekcli settings    list | groups | get | set | clear | revisions | revision | revert
+geekcli seo         report | keywords | pages | opportunities | page PATH
 geekcli design      get | templates | variation | set | preview | revisions | revision | revert
 geekcli files       list | get | url | upload | mkdir | move | delete |
                       versions | deleted | restore
@@ -395,6 +396,13 @@ Highlights:
   Fonts are two settings, `HEADING_FONT` and `BODY_FONT`
   (`settings set HEADING_FONT="Playfair Display"`), served from the site
   itself so they do not slow the page the way a Google Fonts `@import` does.
+- **SEO**: `seo report` shows the site's Google search traffic from Google
+  Search Console (Real Geeks connects it for the site): clicks and
+  impressions against the previous 28 days, the last 12 months, and how
+  much of it lands on pages Real Geeks builds automatically. `seo keywords`,
+  `seo pages` and `seo opportunities` list the searches and landing pages
+  behind it, with the best chances to grow and the command that edits each
+  page (`area-pages update 7`); `seo page /oakton/` shows one page's searches.
 - **Blog landing page**: `blog get|update` for the blog's own title, meta and heading.
 - **Files**: upload images and PDFs to the site's media bucket, or have the
   site fetch one from a URL (`--from-url`), and get back the public URL to
