@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/RealGeeks/geekcli/compare/v0.13.0...v0.14.0) (2026-12-06)
+
+
+### Features
+
+* seo commands for Google search traffic and keywords ([#122](https://github.com/RealGeeks/geekcli/issues/122)) ([e6cf07f](https://github.com/RealGeeks/geekcli/commit/e6cf07f301d554d210e13ba0f95eadad588aec98))
+
 ## [0.13.0](https://github.com/RealGeeks/geekcli/compare/v0.12.7...v0.13.0) (2026-11-24)
 
 
