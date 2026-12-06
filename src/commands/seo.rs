@@ -22,7 +22,7 @@ pub const QUERY_COLUMNS: &[Column] = &[
     col("query", "/query"),
     col("clicks", "/clicks"),
     col("impressions", "/impressions"),
-    col("ctr", "/ctr"),
+    col("ctr", "/ctr_pct"),
     col("position", "/position"),
     col("opportunities", "/opportunities"),
 ];
@@ -106,7 +106,7 @@ pub fn run(ctx: &Context, cmd: SeoCommand) -> Result<()> {
             }
             window_note(ctx, &body);
             ctx.printer
-                .list(&rows(&body, "queries"), None, QUERY_COLUMNS)
+                .list(&with_ctr(rows(&body, "queries")), None, QUERY_COLUMNS)
         }
         SeoSub::Pages => {
             let body = ctx.client.get(KEYWORDS_PATH, &Query::new())?.body;
@@ -231,6 +231,17 @@ fn with_edit(row: &Value) -> Value {
     row
 }
 
+/// Click-through rate as a percentage for the table (the API sends a fraction).
+fn with_ctr(rows: Vec<Value>) -> Vec<Value> {
+    rows.into_iter()
+        .map(|mut row| {
+            let ctr = pct(&row["ctr"]);
+            row["ctr_pct"] = Value::String(ctr);
+            row
+        })
+        .collect()
+}
+
 fn pct(value: &Value) -> String {
     value
         .as_f64()
@@ -319,7 +330,7 @@ fn print_report(ctx: &Context, body: &Value) -> Result<()> {
             ],
         )?;
     }
-    let queries = rows(body, "top_queries");
+    let queries = with_ctr(rows(body, "top_queries"));
     if !queries.is_empty() {
         ctx.printer.note("Top searches");
         ctx.printer.list(&queries, None, &QUERY_COLUMNS[..5])?;

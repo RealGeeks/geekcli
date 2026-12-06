@@ -116,6 +116,7 @@ fn keywords_pages_and_opportunities_tables() {
         .assert()
         .success()
         .stdout(predicate::str::contains("striking_distance"))
+        .stdout(predicate::str::contains("0.2%"))
         .stderr(predicate::str::contains("2026-10-12 to 2026-11-08"));
     cmd(&server, &dir)
         .args(["seo", "pages", "-o", "table"])
